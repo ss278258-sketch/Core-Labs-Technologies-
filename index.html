@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Core Labs Technologies - PCB circuit repair and troubleshooting, first prototype development and full software services in Bengaluru.">
+<meta name="keywords" content="PCB repair, circuit troubleshooting, prototype development, software development, Bangalore">
+<meta name="author" content="Core Labs Technologies">
+<meta name="theme-color" content="#0a0f1c">
+<title>Core Labs Technologies | Precision in Testing. Reliability in Every Circuit.</title>
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Core Labs Technologies",
+  "url": "https://corelabstech.in",
+  "logo": "https://corelabstech.in/logo.svg",
+  "description": "PCB circuit repair and troubleshooting, first prototype development and full software services in Bengaluru, India.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "addressCountry": "IN"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-93806-41221",
+      "contactType": "technical support",
+      "availableLanguage": ["English", "Hindi", "Kannada"]
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-94821-23056",
+      "contactType": "customer service",
+      "availableLanguage": ["English", "Hindi", "Kannada"]
+    }
+  ],
+  "sameAs": []
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+:root{
+  --primary:#0a0f1c;
+  --accent:#0ea5e9;
+  --accent-bright:#38bdf8;
+  --accent-glow:rgba(14,165,233,0.15);
+  --text-primary:#f0f9ff;
+  --text-secondary:#94a3b8;
+  --text-muted:#64748b;
+  --border:rgba(14,165,233,0.15);
+  --surface:rgba(10,15,28,0.92);
+  --track-color:rgba(14,165,233,0.25);
+  --track-glow:rgba(14,165,233,0.5);
+  --node-color:#0ea5e9;
+  --success:#10b981;
+  --warning:#f59e0b;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--primary)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:0}
+
+/* ===== ANIMATED PCB CIRCUIT BACKGROUND ===== */
+.pcb-bg{position:absolute;top:0;left:0;width:100%;min-height:100vh;z-index:0;pointer-events:none;overflow:hidden;background:var(--primary);will-change:transform}
+.pcb-grid{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent 97%,rgba(14,165,233,0.08) 97%,rgba(14,165,233,0.08) 98%,transparent 98%),linear-gradient(0deg,transparent 97%,rgba(14,165,233,0.08) 97%,rgba(14,165,233,0.08) 98%,transparent 98%);background-size:80px 80px;opacity:0.4;animation:gridPulse 10s ease-in-out infinite}
+
+/* === COPPER TRACES === */
+.pcb-traces{position:absolute;inset:0}
+.trace{position:absolute;background:linear-gradient(90deg,transparent 0%,rgba(14,165,233,0.6) 20%,rgba(56,189,248,0.9) 50%,rgba(14,165,233,0.6) 80%,transparent 100%);height:2px;opacity:0;border-radius:1px;animation:traceFlow 6s linear infinite;box-shadow:0 0 8px rgba(14,165,233,0.3),0 0 20px rgba(14,165,233,0.1);will-change:transform,opacity}
+.trace:nth-child(1){top:8%;left:0;width:400px;animation-delay:0s}
+.trace:nth-child(2){top:18%;left:5%;width:350px;animation-delay:0.8s;transform:rotate(3deg)}
+.trace:nth-child(3){top:12%;right:0;width:380px;animation-delay:1.5s}
+.trace:nth-child(4){top:32%;left:2%;width:280px;animation-delay:2.2s;transform:rotate(-2deg)}
+.trace:nth-child(5){top:42%;right:3%;width:420px;animation-delay:0.3s}
+.trace:nth-child(6){top:52%;left:8%;width:360px;animation-delay:1.1s;transform:rotate(5deg)}
+.trace:nth-child(7){top:62%;right:8%;width:340px;animation-delay:1.9s}
+.trace:nth-child(8){top:72%;left:0;width:450px;animation-delay:2.7s;transform:rotate(-4deg)}
+.trace:nth-child(9){top:82%;right:0;width:400px;animation-delay:0.5s}
+.trace:nth-child(10){top:28%;left:45%;width:300px;animation-delay:1.6s;transform:rotate(8deg)}
+.trace:nth-child(11){top:58%;left:35%;width:380px;animation-delay:2.4s;transform:rotate(-6deg)}
+.trace:nth-child(12){top:78%;left:20%;width:320px;animation-delay:0.9s}
+.trace:nth-child(13){top:5%;left:60%;width:250px;animation-delay:3.1s}
+.trace:nth-child(14){top:48%;left:55%;width:200px;animation-delay:1.3s;transform:rotate(15deg)}
+.trace:nth-child(15){top:88%;left:70%;width:280px;animation-delay:2.0s}
+.trace:nth-child(16){top:3%;left:20%;width:360px;animation-delay:3.2s;transform:rotate(2deg)}
+.trace:nth-child(17){top:6%;left:80%;width:300px;animation-delay:0.6s;transform:rotate(-3deg)}
+.trace:nth-child(18){top:14%;left:10%;width:420px;animation-delay:1.3s}
+.trace:nth-child(19){top:22%;left:60%;width:280px;animation-delay:2.8s;transform:rotate(5deg)}
+.trace:nth-child(20){top:25%;left:30%;width:380px;animation-delay:0.9s;transform:rotate(-4deg)}
+.trace:nth-child(21){top:35%;left:5%;width:320px;animation-delay:1.6s}
+.trace:nth-child(22){top:38%;left:70%;width:260px;animation-delay:2.3s;transform:rotate(7deg)}
+.trace:nth-child(23){top:45%;left:40%;width:340px;animation-delay:0.1s;transform:rotate(-6deg)}
+.trace:nth-child(24){top:48%;left:15%;width:400px;animation-delay:1.9s}
+.trace:nth-child(25){top:55%;left:55%;width:290px;animation-delay:2.6s;transform:rotate(4deg)}
+.trace:nth-child(26){top:60%;left:80%;width:350px;animation-delay:0.5s;transform:rotate(-8deg)}
+.trace:nth-child(27){top:65%;left:25%;width:310px;animation-delay:1.2s}
+.trace:nth-child(28){top:68%;left:60%;width:270px;animation-delay:2.0s;transform:rotate(6deg)}
+.trace:nth-child(29){top:75%;left:5%;width:380px;animation-delay:0.8s;transform:rotate(-3deg)}
+.trace:nth-child(30){top:78%;left:45%;width:330px;animation-delay:1.5s}
+.trace:nth-child(31){top:85%;left:20%;width:360px;animation-delay:2.2s;transform:rotate(5deg)}
+.trace:nth-child(32){top:88%;left:75%;width:290px;animation-delay:0.3s;transform:rotate(-5deg)}
+.trace:nth-child(33){top:92%;left:50%;width:340px;animation-delay:1.1s}
+.trace:nth-child(34){top:95%;left:10%;width:280px;animation-delay:2.7s;transform:rotate(8deg)}
+.trace:nth-child(35){top:10%;left:85%;width:320px;animation-delay:0.7s;transform:rotate(-2deg)}
+.trace:nth-child(36){top:20%;left:5%;width:380px;animation-delay:1.4s}
+.trace:nth-child(37){top:30%;left:70%;width:260px;animation-delay:2.1s;transform:rotate(4deg)}
+.trace:nth-child(38){top:40%;left:30%;width:350px;animation-delay:0.4s;transform:rotate(-7deg)}
+.trace:nth-child(39){top:50%;left:85%;width:300px;animation-delay:1.8s}
+.trace:nth-child(40){top:70%;left:40%;width:340px;animation-delay:2.5s;transform:rotate(3deg)}
+
+
+.trace-v{position:absolute;background:linear-gradient(180deg,transparent 0%,rgba(14,165,233,0.6) 20%,rgba(56,189,248,0.9) 50%,rgba(14,165,233,0.6) 80%,transparent 100%);width:2px;opacity:0;border-radius:1px;animation:traceFlowV 7s linear infinite;box-shadow:0 0 8px rgba(14,165,233,0.3),0 0 20px rgba(14,165,233,0.1);will-change:transform,opacity}
+.trace-v:nth-child(16){top:0;left:15%;height:280px;animation-delay:0.4s}
+.trace-v:nth-child(17){top:8%;left:35%;height:320px;animation-delay:1.0s}
+.trace-v:nth-child(18){top:0;left:55%;height:240px;animation-delay:1.7s}
+.trace-v:nth-child(19){top:15%;left:75%;height:290px;animation-delay:2.5s}
+.trace-v:nth-child(20){top:35%;left:25%;height:260px;animation-delay:0.2s}
+.trace-v:nth-child(21){top:45%;left:65%;height:340px;animation-delay:1.4s}
+.trace-v:nth-child(22){top:55%;left:45%;height:250px;animation-delay:2.1s}
+.trace-v:nth-child(23){top:65%;left:10%;height:310px;animation-delay:0.7s}
+.trace-v:nth-child(24){top:75%;left:85%;height:270px;animation-delay:1.8s}
+.trace-v:nth-child(25){top:25%;left:50%;height:200px;animation-delay:2.9s}
+.trace-v:nth-child(26){top:5%;left:5%;height:300px;animation-delay:0.3s}
+.trace-v:nth-child(27){top:12%;left:20%;height:280px;animation-delay:1.1s}
+.trace-v:nth-child(28){top:18%;left:40%;height:320px;animation-delay:1.9s}
+.trace-v:nth-child(29){top:22%;left:60%;height:260px;animation-delay:2.7s}
+.trace-v:nth-child(30){top:28%;left:80%;height:300px;animation-delay:0.5s}
+.trace-v:nth-child(31){top:32%;left:15%;height:280px;animation-delay:1.3s}
+.trace-v:nth-child(32){top:38%;left:35%;height:340px;animation-delay:2.1s}
+.trace-v:nth-child(33){top:42%;left:55%;height:270px;animation-delay:0.9s}
+.trace-v:nth-child(34){top:48%;left:75%;height:310px;animation-delay:1.7s}
+.trace-v:nth-child(35){top:52%;left:30%;height:290px;animation-delay:2.5s}
+.trace-v:nth-child(36){top:58%;left:50%;height:330px;animation-delay:0.7s}
+.trace-v:nth-child(37){top:62%;left:70%;height:250px;animation-delay:1.5s}
+.trace-v:nth-child(38){top:68%;left:20%;height:310px;animation-delay:2.3s}
+.trace-v:nth-child(39){top:72%;left:40%;height:280px;animation-delay:1.1s}
+.trace-v:nth-child(40){top:78%;left:60%;height:320px;animation-delay:0.3s}
+.trace-v:nth-child(41){top:82%;left:80%;height:270px;animation-delay:1.9s}
+.trace-v:nth-child(42){top:88%;left:10%;height:300px;animation-delay:2.7s}
+.trace-v:nth-child(43){top:92%;left:30%;height:260px;animation-delay:0.5s}
+.trace-v:nth-child(44){top:15%;left:90%;height:340px;animation-delay:1.3s}
+.trace-v:nth-child(45){top:35%;left:5%;height:280px;animation-delay:2.1s}
+
+
+/* === SIGNAL FLOW === */
+.signal-flow{position:absolute;height:3px;border-radius:2px;opacity:0;animation:signalMove 4s linear infinite;will-change:transform,opacity}
+.signal-flow::before{content:'';position:absolute;inset:0;border-radius:2px;box-shadow:0 0 10px currentColor,0 0 25px currentColor,0 0 40px currentColor}
+.signal-flow:nth-child(26){top:8%;left:0;width:60px;background:linear-gradient(90deg,transparent,#38bdf8);color:#38bdf8;animation-delay:0s}
+.signal-flow:nth-child(27){top:18%;left:5%;width:50px;background:linear-gradient(90deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:1.2s}
+.signal-flow:nth-child(28){top:12%;right:0;width:55px;background:linear-gradient(90deg,transparent,#38bdf8);color:#38bdf8;animation-delay:2.0s;animation-direction:reverse}
+.signal-flow:nth-child(29){top:32%;left:2%;width:45px;background:linear-gradient(90deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:0.6s}
+.signal-flow:nth-child(30){top:42%;right:3%;width:65px;background:linear-gradient(90deg,transparent,#38bdf8);color:#38bdf8;animation-delay:1.8s}
+.signal-flow:nth-child(31){top:52%;left:8%;width:55px;background:linear-gradient(90deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:2.8s}
+.signal-flow:nth-child(32){top:62%;right:8%;width:50px;background:linear-gradient(90deg,transparent,#38bdf8);color:#38bdf8;animation-delay:0.3s;animation-direction:reverse}
+.signal-flow:nth-child(33){top:72%;left:0;width:70px;background:linear-gradient(90deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:1.5s}
+.signal-flow:nth-child(34){top:82%;right:0;width:60px;background:linear-gradient(90deg,transparent,#38bdf8);color:#38bdf8;animation-delay:2.5s}
+.signal-flow:nth-child(35){top:28%;left:45%;width:50px;background:linear-gradient(90deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:0.9s}
+.signal-flow:nth-child(36){top:58%;left:35%;width:55px;background:linear-gradient(90deg,transparent,#38bdf8);color:#38bdf8;animation-delay:2.2s;animation-direction:reverse}
+.signal-flow:nth-child(37){top:0;left:15%;width:3px;height:50px;background:linear-gradient(180deg,transparent,#38bdf8);color:#38bdf8;animation-delay:0.5s;animation-name:signalMoveV}
+.signal-flow:nth-child(38){top:8%;left:35%;width:3px;height:55px;background:linear-gradient(180deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:1.6s;animation-name:signalMoveV}
+.signal-flow:nth-child(39){top:0;left:55%;width:3px;height:45px;background:linear-gradient(180deg,transparent,#38bdf8);color:#38bdf8;animation-delay:2.3s;animation-name:signalMoveV;animation-direction:reverse}
+.signal-flow:nth-child(40){top:15%;left:75%;width:3px;height:60px;background:linear-gradient(180deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:0.1s;animation-name:signalMoveV}
+.signal-flow:nth-child(41){top:35%;left:25%;width:3px;height:50px;background:linear-gradient(180deg,transparent,#38bdf8);color:#38bdf8;animation-delay:1.1s;animation-name:signalMoveV;animation-direction:reverse}
+.signal-flow:nth-child(42){top:45%;left:65%;width:3px;height:65px;background:linear-gradient(180deg,transparent,#0ea5e9);color:#0ea5e9;animation-delay:2.6s;animation-name:signalMoveV}
+
+@keyframes gridPulse{0%,100%{opacity:0.25}50%{opacity:0.45}}
+@keyframes traceFlow{0%{opacity:0;transform:translateX(-120%)}10%{opacity:0.8}90%{opacity:0.8}100%{opacity:0;transform:translateX(120vw)}}
+@keyframes traceFlowV{0%{opacity:0;transform:translateY(-120%)}10%{opacity:0.7}90%{opacity:0.7}100%{opacity:0;transform:translateY(120vh)}}
+@keyframes signalMove{0%{opacity:0;transform:translateX(-100px)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(calc(100vw + 100px))}}
+@keyframes signalMoveV{0%{opacity:0;transform:translateY(-100px)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(150vh)}}
+
+/* NAVIGATION */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,15,28,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s ease;animation:slideDown 0.6s ease}
+nav.scrolled{background:rgba(10,15,28,0.97);box-shadow:0 4px 30px rgba(0,0,0,0.5)}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.nav-container{max-width:1280px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text-primary);text-decoration:none;display:flex;align-items:center;gap:0.75rem;animation:fadeInLeft 0.8s ease}
+.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--accent),var(--accent-bright));border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 0 20px var(--accent-glow);animation:iconPulse 3s ease-in-out infinite;overflow:hidden;padding:4px}
+@keyframes iconPulse{0%,100%{box-shadow:0 0 15px var(--accent-glow)}50%{box-shadow:0 0 30px var(--accent-glow),0 0 50px var(--accent-glow)}}
+@keyframes fadeInLeft{from{transform:translateX(-30px);opacity:0}to{transform:translateX(0);opacity:1}}
+.nav-links{display:flex;gap:2.5rem;list-style:none;animation:fadeInRight 0.8s ease 0.2s both}
+@keyframes fadeInRight{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;transition:all 0.3s ease;position:relative;padding:0.5rem 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-bright));transition:width 0.3s ease}
+.nav-links a:hover,.nav-links a:focus{color:var(--text-primary);outline:none}
+.nav-links a:hover::after,.nav-links a:focus::after{width:100%}
+.nav-links a[aria-current="page"]{color:var(--accent-bright)}
+.nav-links a[aria-current="page"]::after{width:100%}
+.mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;padding:0.5rem}
+.mobile-menu-btn:focus{outline:2px solid var(--accent);outline-offset:2px}
+
+/* HERO - CENTERED */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:7rem 2rem 4rem}
+.hero-content{text-align:center;max-width:900px;position:relative;z-index:1;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.5rem;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.25);border-radius:0;font-size:0.85rem;font-weight:500;color:var(--accent-bright);margin-bottom:2rem;animation:fadeInDown 0.8s ease,badgeGlow 3s ease-in-out infinite 1s;backdrop-filter:blur(10px)}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 5px rgba(14,165,233,0.1)}50%{box-shadow:0 0 20px rgba(14,165,233,0.2)}}
+.hero-badge .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 8px var(--accent-glow)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;animation:fadeInUp 0.8s ease 0.2s both}
+.hero h1 .highlight{background:linear-gradient(135deg,var(--accent),var(--accent-bright),#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 5s ease-in-out infinite;background-size:200% 200%}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-secondary);max-width:650px;margin:0 auto 2.5rem;animation:fadeInUp 0.8s ease 0.4s both;line-height:1.7}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeInUp 0.8s ease 0.6s both}
+.btn{padding:0.9rem 2.25rem;border-radius:0;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.3s ease;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:0.5rem;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s ease}
+.btn:hover::before{left:100%}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-bright));color:var(--primary);box-shadow:0 4px 25px rgba(14,165,233,0.35);animation:btnGlow 3s ease-in-out infinite}
+@keyframes btnGlow{0%,100%{box-shadow:0 4px 25px rgba(14,165,233,0.35)}50%{box-shadow:0 4px 35px rgba(14,165,233,0.5),0 0 20px rgba(14,165,233,0.2)}}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(14,165,233,0.6)}
+.btn-secondary{background:transparent;color:var(--text-primary);border:1px solid rgba(14,165,233,0.3)}
+.btn-secondary:hover{background:rgba(14,165,233,0.1);border-color:var(--accent);box-shadow:0 0 25px var(--accent-glow);transform:translateY(-2px)}
+.btn:focus{outline:2px solid var(--accent-bright);outline-offset:2px}
+
+/* STATS - CENTERED */
+.stats-bar{display:flex;justify-content:center;gap:5rem;padding:3rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(10,15,28,0.9);backdrop-filter:blur(10px);flex-wrap:wrap;position:relative;z-index:1}
+.stat-item{text-align:center}
+.stat-number{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:var(--accent-bright);display:block;text-shadow:0 0 20px var(--accent-glow)}
+.stat-label{font-size:0.875rem;color:var(--text-muted);margin-top:0.25rem;font-weight:500}
+
+/* SECTIONS - CENTERED */
+section{padding:6rem 2rem;max-width:1280px;margin:0 auto;position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.section-header{text-align:center;margin-bottom:4rem;max-width:800px;margin-left:auto;margin-right:auto}
+.section-tag{display:inline-block;padding:0.4rem 1.25rem;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);border-radius:0;font-size:0.8rem;font-weight:600;color:var(--accent-bright);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;animation:tagFlicker 4s ease-in-out infinite}
+@keyframes tagFlicker{0%,100%{border-color:rgba(14,165,233,0.2)}50%{border-color:rgba(14,165,233,0.5);box-shadow:0 0 10px rgba(14,165,233,0.1)}}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:1rem;text-align:center}
+.section-desc{color:var(--text-secondary);max-width:650px;margin:0 auto;font-size:1.1rem;line-height:1.7;text-align:center}
+
+/* BOX CARDS - EQUAL HEIGHT */
+.box-card{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:2.5rem;transition:all 0.4s ease;position:relative;overflow:hidden;backdrop-filter:blur(10px);text-align:center;height:100%;display:flex;flex-direction:column;align-items:center}
+.box-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-bright),transparent);opacity:0;transition:opacity 0.3s ease}
+.box-card:hover{transform:translateY(-5px);border-color:rgba(14,165,233,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.5),0 0 30px var(--accent-glow)}
+.box-card:hover::before{opacity:1}
+
+/* GRIDS - EQUAL HEIGHT */
+.about-grid,.services-grid,.quality-grid,.features-grid,.contact-grid,.industries-grid,.projects-grid,.cert-grid{display:grid;justify-content:center;justify-items:stretch;align-items:stretch;place-items:stretch;width:100%}
+.about-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;grid-auto-rows:1fr}
+.services-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;grid-auto-rows:1fr}
+.quality-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;grid-auto-rows:1fr}
+.features-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;grid-auto-rows:1fr}
+.contact-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;grid-auto-rows:1fr}
+.industries-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;grid-auto-rows:1fr}
+.projects-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;grid-auto-rows:1fr;justify-content:center;max-width:1000px;margin:0 auto}
+.cert-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;grid-auto-rows:1fr}
+
+/* ABOUT - CENTERED */
+.about-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:1rem;color:var(--text-primary);display:flex;align-items:center;justify-content:center;gap:0.75rem}
+.about-card h3 i{color:var(--accent-bright);font-size:1.4rem}
+@keyframes iconSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.about-card p{color:var(--text-secondary);font-size:0.95rem;line-height:1.7;text-align:center;margin-top:auto}
+
+/* SERVICES - CENTERED */
+.service-card::after{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);opacity:0;transition:opacity 0.4s ease;pointer-events:none}
+.service-card:hover::after{opacity:1}
+.service-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),var(--accent-bright));border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1.5rem;position:relative;z-index:1;box-shadow:0 4px 20px var(--accent-glow);color:var(--primary);animation:iconFloat 3s ease-in-out infinite;flex-shrink:0}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.service-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:1rem;position:relative;z-index:1;text-align:center}
+.service-card p{color:var(--text-secondary);margin-bottom:0;position:relative;z-index:1;line-height:1.7;font-size:0.95rem;text-align:center;margin-top:auto}
+
+/* INDUSTRIES */
+.industry-card{padding:2rem}
+.industry-icon{width:56px;height:56px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.25rem;color:var(--accent-bright);transition:all 0.3s ease}
+.industry-card:hover .industry-icon{background:rgba(14,165,233,0.2);box-shadow:0 0 20px var(--accent-glow);animation:iconBounce 0.5s ease}
+.industry-card h4{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin-bottom:0.5rem}
+.industry-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-top:auto}
+
+/* PROJECTS - CENTERED */
+.project-card{text-align:center;align-items:center;justify-content:center}
+.project-card .project-tag{display:inline-block;padding:0.25rem 0.75rem;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);font-size:0.75rem;font-weight:600;color:var(--accent-bright);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem}
+.project-card h4{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;margin-bottom:0.75rem;text-align:center;width:100%}
+.project-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.6;text-align:center;margin-top:0}
+.project-card .project-meta{display:flex;justify-content:center;gap:1rem;margin-top:1rem;font-size:0.8rem;color:var(--text-muted)}
+.project-card .project-meta span{display:flex;align-items:center;gap:0.35rem}
+
+/* CERTIFICATIONS */
+.cert-card{padding:1.75rem}
+.cert-status{display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.8rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);font-size:0.75rem;font-weight:600;color:var(--success);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem}
+.cert-status.upcoming{background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2);color:var(--warning)}
+.cert-card h4{font-family:'Space Grotesk',sans-serif;font-size:1rem;margin-bottom:0.5rem}
+.cert-card p{font-size:0.85rem;color:var(--text-muted);line-height:1.5;margin-top:auto}
+
+/* QUALITY - CENTERED */
+.quality-section{background:rgba(10,15,28,0.92);border-radius:0;padding:4rem;margin:0 auto;max-width:1240px;border:1px solid var(--border);backdrop-filter:blur(20px);position:relative;overflow:hidden;animation:sectionBorderGlow 4s ease-in-out infinite}
+@keyframes sectionBorderGlow{0%,100%{border-color:rgba(14,165,233,0.15)}50%{border-color:rgba(14,165,233,0.3)}}
+.quality-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.5;animation:lineScan 3s linear infinite}
+@keyframes lineScan{0%{background-position:-100% 0}100%{background-position:200% 0}}
+.quality-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;padding:1.5rem;border-radius:0;transition:all 0.3s ease;border:1px solid transparent;width:100%;height:100%;background:var(--surface)}
+.quality-item:hover{background:rgba(14,165,233,0.05);border-color:rgba(14,165,233,0.15);transform:translateY(-4px)}
+.quality-icon{width:48px;height:48px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all 0.3s ease;color:var(--accent-bright);flex-shrink:0}
+.quality-item:hover .quality-icon{background:rgba(14,165,233,0.2);box-shadow:0 0 20px var(--accent-glow);animation:iconBounce 0.5s ease}
+@keyframes iconBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.quality-item h4{font-size:1rem;margin-bottom:0.25rem;text-align:center}
+.quality-item p{font-size:0.875rem;color:var(--text-muted);text-align:center;margin-top:auto}
+
+/* EDS SECTION - FIXED LAYOUT */
+.eds-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:900px;margin:3rem auto 0;width:100%}
+.eds-grid .quality-item{padding:2.5rem}
+.eds-grid .quality-icon{width:64px;height:64px;font-size:1.8rem}
+
+/* WHY US - CENTERED */
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.25rem;transition:all 0.3s ease;backdrop-filter:blur(10px);width:100%;height:100%}
+.feature-card:hover{background:rgba(10,15,28,0.98);border-color:rgba(14,165,233,0.3);transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.feature-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent-bright));border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;box-shadow:0 4px 15px var(--accent-glow);color:var(--primary);transition:all 0.3s ease}
+
+@keyframes iconRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.feature-content h4{font-size:1.1rem;margin-bottom:0.5rem;text-align:center}
+.feature-content p{font-size:0.9rem;color:var(--text-muted);line-height:1.6;text-align:center;margin-top:auto}
+
+/* CONTACT - ENHANCED */
+.contact-section{background:rgba(10,15,28,0.92);border-radius:0;padding:4rem;margin:0 auto;max-width:1240px;border:1px solid var(--border);backdrop-filter:blur(20px);text-align:center;position:relative;overflow:hidden;animation:sectionBorderGlow 4s ease-in-out infinite}
+.contact-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.5}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;width:100%;}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:0;padding:2rem;transition:all 0.3s ease;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px);text-align:center;width:100%;height:100%;min-height:180px}
+.contact-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 20px 40px rgba(0,0,0,0.4),0 0 30px var(--accent-glow)}
+.contact-icon{width:56px;height:56px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);border-radius:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1rem;transition:all 0.3s ease;color:var(--accent-bright);flex-shrink:0}
+.contact-card:hover .contact-icon{background:rgba(14,165,233,0.2);box-shadow:0 0 25px var(--accent-glow);animation:iconPulse2 1s ease infinite}
+@keyframes iconPulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.contact-card h4{font-size:1.1rem;margin-bottom:0.5rem;text-align:center}
+.contact-card p{color:var(--text-muted);font-size:0.9rem;text-align:center;margin:0;word-break:break-word;max-width:100%;margin-top:auto}
+
+/* CONTACT FORM - CENTERED */
+.contact-form-wrapper{max-width:600px;width:100%;margin:0 auto;text-align:left}
+.contact-form-wrapper h4{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:1.5rem;color:var(--text-primary);text-align:center}
+.contact-form{display:flex;flex-direction:column;gap:1.25rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem}
+.form-group label{font-size:0.85rem;font-weight:500;color:var(--text-secondary)}
+.form-group input,.form-group textarea,.form-group select{padding:0.85rem 1rem;background:rgba(14,165,233,0.05);border:1px solid rgba(14,165,233,0.2);color:var(--text-primary);font-family:'Inter',sans-serif;font-size:0.9rem;transition:all 0.3s ease;border-radius:0}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 15px rgba(14,165,233,0.1);background:rgba(14,165,233,0.08)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-muted)}
+.form-group select option{background:var(--primary);color:var(--text-primary)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;justify-content:center;margin-top:0.5rem}
+.form-status{margin-top:1rem;padding:0.75rem;font-size:0.85rem;display:none;text-align:center}
+.form-status.success{display:block;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--success)}
+.form-status.error{display:block;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{position:fixed;bottom:2rem;right:2rem;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.75rem;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:999;transition:all 0.3s ease;text-decoration:none}
+.whatsapp-float:hover{transform:scale(1.1) translateY(-4px);box-shadow:0 8px 30px rgba(37,211,102,0.6)}
+.whatsapp-float:focus{outline:2px solid #fff;outline-offset:2px}
+
+/* FOOTER - CENTERED */
+footer{background:rgba(10,15,28,0.95);border-top:1px solid var(--border);padding:3rem 2rem 2rem;text-align:center;position:relative;z-index:1;backdrop-filter:blur(10px)}
+.footer-content{max-width:1280px;margin:0 auto;text-align:center}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;display:inline-flex;align-items:center;gap:0.75rem;animation:fadeInUp 1s ease;justify-content:center;text-decoration:none;color:inherit}
+.footer-tagline{color:var(--text-muted);font-size:0.95rem;max-width:550px;margin:0 auto 2rem;line-height:1.6;text-align:center}
+.footer-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:2rem 0}
+.footer-bottom{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1rem;color:var(--text-muted);font-size:0.85rem;text-align:center}
+.footer-links{display:flex;gap:2rem;justify-content:center}
+.footer-links a{color:var(--text-muted);text-decoration:none;transition:all 0.3s ease;position:relative}
+.footer-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s ease}
+.footer-links a:hover{color:var(--accent-bright)}
+.footer-links a:hover::after{width:100%}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.9s cubic-bezier(0.4,0,0.2,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mobile-menu-btn{display:block}
+  .hero{padding:8rem 1.5rem 4rem}
+  .stats-bar{gap:2rem;padding:2rem 1rem}
+  .stat-number{font-size:2rem}
+  section{padding:4rem 1.5rem}
+  .quality-section,.contact-section{padding:2.5rem 1.5rem;margin:0 1rem}
+  .services-grid{grid-template-columns:1fr}
+  .eds-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .trace,.trace-v,.signal-flow{animation-duration:10s}
+}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(10,15,28,0.98);border-bottom:1px solid var(--border);padding:1rem;z-index:999;backdrop-filter:blur(20px)}
+.mobile-menu.active{display:block}
+.mobile-menu a{display:block;padding:1rem;color:var(--text-secondary);text-decoration:none;border-radius:0;transition:all 0.3s ease;cursor:pointer;text-align:center}
+.mobile-menu a:hover,.mobile-menu a:focus{background:var(--surface);color:var(--text-primary);outline:none}
+a,button,.contact-card,.btn{cursor:pointer}
+
+/* Contact section layout */
+@media(max-width:900px){
+  #contact > div[style*="grid-template-columns"]{grid-template-columns:repeat(2,1fr)!important;gap:1.5rem!important}
+}
+@media(max-width:600px){
+  #contact > div[style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:1.5rem!important}
+}
+/* REDUCED MOTION */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+.contact-info-panel h4{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.25rem;
+  margin-bottom:1.5rem;
+  color:var(--text-primary);
+}
+.contact-info-list{
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+}
+.contact-info-item{
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+}
+.contact-info-icon{
+  width:40px;
+  height:40px;
+  background:rgba(14,165,233,0.1);
+  border:1px solid rgba(14,165,233,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  color:var(--accent-bright);
+}
+.contact-info-text p{
+  margin:0;
+}
+.contact-info-label{
+  font-size:0.8rem;
+  color:var(--text-muted);
+  margin-bottom:0.25rem!important;
+}
+.contact-info-text a{
+  color:var(--text-primary);
+  text-decoration:none;
+  font-size:0.95rem;
+  display:block;
+}
+.contact-info-text a+a{
+  margin-top:0.25rem;
+}
+.contact-info-text > p:last-child{
+  color:var(--text-primary);
+  font-size:0.95rem;
+}
+@media(max-width:768px){
+  .contact-layout{grid-template-columns:1fr!important;gap:2rem}
+  .contact-info-panel{text-align:center}
+  .contact-info-item{flex-direction:column;align-items:center;text-align:center}
+  .contact-info-text a{display:inline-block}
+}
+
+/* ===== CONTACT LAYOUT ===== */
+.contact-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:start;
+  max-width:1100px;
+  width:100%;
+  margin:0 auto;
+}
+.contact-form-wrapper{
+  max-width:100%;
+  text-align:left;
+}
+.contact-form-wrapper h4{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.25rem;
+  margin-bottom:1.5rem;
+  color:var(--text-primary);
+  text-align:center;
+}
+.contact-info-panel{
+  text-align:left;
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:2rem;
+  backdrop-filter:blur(10px);
+}
+.contact-info-panel h4{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.25rem;
+  margin-bottom:1.5rem;
+  color:var(--text-primary);
+  text-align:center;
+}
+.contact-info-list{
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+}
+.contact-info-item{
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+}
+.contact-info-icon{
+  width:44px;
+  height:44px;
+  background:rgba(14,165,233,0.1);
+  border:1px solid rgba(14,165,233,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  color:var(--accent-bright);
+  font-size:1.1rem;
+}
+.contact-info-text p{
+  margin:0;
+}
+.contact-info-label{
+  font-size:0.8rem;
+  color:var(--text-muted);
+  margin-bottom:0.35rem !important;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+.contact-info-text a,
+.contact-info-text p{
+  color:var(--text-primary);
+  text-decoration:none;
+  font-size:0.95rem;
+  display:block;
+}
+.contact-info-text a:hover{
+  color:var(--accent-bright);
+}
+.contact-info-text a + a{
+  margin-top:0.35rem;
+}
+
+@media(max-width:900px){
+  .contact-layout{
+    grid-template-columns:1fr;
+    gap:2rem;
+  }
+  .contact-form-wrapper h4,
+  .contact-info-panel h4{
+    text-align:center;
+  }
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- SVG SYMBOLS -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logograd" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1"/><stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1"/></linearGradient>
+    <filter id="logoglow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <symbol id="logo-svg" viewBox="0 0 100 100">
+      <rect x="20" y="20" width="60" height="60" rx="1" fill="none" stroke="url(#logograd)" stroke-width="1.5" filter="url(#logoglow)" opacity="0.5"/>
+      <rect x="26" y="26" width="48" height="48" rx="0" fill="none" stroke="url(#logograd)" stroke-width="0.8" opacity="0.25"/>
+      <rect x="12" y="12" width="14" height="14" fill="none" stroke="url(#logograd)" stroke-width="1.2" opacity="0.9"/>
+      <rect x="74" y="12" width="14" height="14" fill="none" stroke="url(#logograd)" stroke-width="1.2" opacity="0.9"/>
+      <rect x="12" y="74" width="14" height="14" fill="none" stroke="url(#logograd)" stroke-width="1.2" opacity="0.9"/>
+      <rect x="74" y="74" width="14" height="14" fill="none" stroke="url(#logograd)" stroke-width="1.2" opacity="0.9"/>
+      <line x1="19" y1="19" x2="42" y2="42" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <line x1="19" y1="19" x2="42" y2="42" stroke="url(#logograd)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="81" y1="19" x2="58" y2="42" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <line x1="81" y1="19" x2="58" y2="42" stroke="url(#logograd)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="19" y1="81" x2="42" y2="58" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <line x1="19" y1="81" x2="42" y2="58" stroke="url(#logograd)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="81" y1="81" x2="58" y2="58" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <line x1="81" y1="81" x2="58" y2="58" stroke="url(#logograd)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="8" fill="url(#logograd)" filter="url(#logoglow)"/>
+      <circle cx="50" cy="50" r="4" fill="white" opacity="0.9"/>
+      <circle cx="19" cy="19" r="4" fill="url(#logograd)" filter="url(#logoglow)"/>
+      <circle cx="81" cy="19" r="4" fill="url(#logograd)" filter="url(#logoglow)"/>
+      <circle cx="19" cy="81" r="4" fill="url(#logograd)" filter="url(#logoglow)"/>
+      <circle cx="81" cy="81" r="4" fill="url(#logograd)" filter="url(#logoglow)"/>
+      <line x1="50" y1="20" x2="50" y2="35" stroke="url(#logograd)" stroke-width="1.5" opacity="0.6"/>
+      <line x1="50" y1="80" x2="50" y2="65" stroke="url(#logograd)" stroke-width="1.5" opacity="0.6"/>
+      <line x1="20" y1="50" x2="35" y2="50" stroke="url(#logograd)" stroke-width="1.5" opacity="0.6"/>
+      <line x1="80" y1="50" x2="65" y2="50" stroke="url(#logograd)" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="50" cy="14" r="2.5" fill="url(#logograd)" filter="url(#logoglow)" opacity="0.8"/>
+      <circle cx="50" cy="86" r="2.5" fill="url(#logograd)" filter="url(#logoglow)" opacity="0.8"/>
+      <circle cx="14" cy="50" r="2.5" fill="url(#logograd)" filter="url(#logoglow)" opacity="0.8"/>
+      <circle cx="86" cy="50" r="2.5" fill="url(#logograd)" filter="url(#logoglow)" opacity="0.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="pcb-bg">
+<div class="pcb-grid"></div>
+<div class="pcb-traces">
+<div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div><div class="trace"></div>
+<div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div><div class="trace-v"></div>
+<div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div><div class="signal-flow"></div>
+</div>
+</div>
+
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+<div class="nav-container">
+<a href="https://corelabstech.in" target="_blank" class="logo" aria-label="Core Labs Technologies Home" style="cursor:crosshair;">
+  <div class="logo-icon" aria-hidden="true">
+    <svg style="width:100%;height:100%;display:block;"><use href="#logo-svg"/></svg>
+  </div>Core Labs
+</a>
+<ul class="nav-links" role="menubar">
+  <li role="none"><a href="#about" role="menuitem">About</a></li>
+  <li role="none"><a href="#services" role="menuitem">Services</a></li>
+  <li role="none"><a href="#industries" role="menuitem">Industries</a></li>
+  <li role="none"><a href="#quality" role="menuitem">Quality</a></li>
+    <li role="none"><a href="#why-us" role="menuitem">Why Us</a></li>
+  <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+  <i class="bi bi-list" aria-hidden="true"></i>
+</button>
+</div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" role="menu" aria-label="Mobile navigation">
+<a href="#about" onclick="toggleMenu()" role="menuitem">About</a>
+<a href="#services" onclick="toggleMenu()" role="menuitem">Services</a>
+<a href="#industries" onclick="toggleMenu()" role="menuitem">Industries</a>
+<a href="#quality" onclick="toggleMenu()" role="menuitem">Quality</a>
+<a href="#why-us" onclick="toggleMenu()" role="menuitem">Why Us</a>
+<a href="#contact" onclick="toggleMenu()" role="menuitem">Contact</a>
+</div>
+
+<section class="hero" aria-label="Hero section">
+<div class="hero-content">
+<div class="hero-badge"><span class="dot" aria-hidden="true"></span>PCB Repair, Prototypes & Software</div>
+<h1>Precision in Testing.<br><span class="highlight">Reliability in Every Circuit.</span></h1>
+<p class="hero-subtitle">We fix and troubleshoot circuit boards, build your first prototype, and develop the software to run it.</p>
+<div class="hero-cta">
+<a href="#services" class="btn btn-primary">Explore Services <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<a href="#contact" class="btn btn-secondary">Get in Touch</a>
+</div>
+</div>
+</section>
+
+<div class="stats-bar" role="region" aria-label="Company statistics">
+<div class="stat-item"><span class="stat-number" data-text="PCB">PCB</span><span class="stat-label">Repair &amp; Troubleshooting</span></div>
+<div class="stat-item"><span class="stat-number" data-text="1st">1st</span><span class="stat-label">Prototype Development</span></div>
+<div class="stat-item"><span class="stat-number" data-text="Full">Full</span><span class="stat-label">Software Services</span></div>
+</div>
+
+<section id="about" aria-label="About us">
+<div class="section-header reveal"><span class="section-tag">About Us</span><h2 class="section-title">Who We Are</h2><p class="section-desc">Core Labs Technologies is an electronics engineering company focused on PCB repair and troubleshooting, prototype development, and software services.</p></div>
+<div class="about-grid">
+<div class="box-card about-card reveal reveal-delay-1"><h3><i class="bi bi-bullseye" aria-hidden="true"></i> Our Mission</h3><p>To deliver accurate, reliable, and efficient engineering services that support the development of high-quality electronic systems. We combine practical technical knowledge with structured processes to deliver dependable engineering support.</p></div>
+<div class="box-card about-card reveal reveal-delay-2"><h3><i class="bi bi-eye" aria-hidden="true"></i> Our Vision</h3><p>To become a trusted engineering partner recognized for quality, precision, traceability, and technical excellence. We aim to be the go-to resource for startups, engineers, researchers, and manufacturers.</p></div>
+<div class="box-card about-card reveal reveal-delay-3"><h3><i class="bi bi-people" aria-hidden="true"></i> Our Approach</h3><p>We support hardware development through reliable workmanship, careful troubleshooting, and software development. Every project is approached with attention to accuracy, consistency, and workmanship quality.</p></div>
+</div>
+</section>
+
+<section id="services" aria-label="Our services">
+<div class="section-header reveal"><span class="section-tag">Our Services</span><h2 class="section-title">What We Do</h2><p class="section-desc">From repairing a faulty board to building your first prototype and the software that runs it.</p></div>
+<div class="services-grid" style="max-width:1100px;margin:0 auto;">
+<div class="box-card service-card reveal reveal-delay-1"><div class="service-icon" aria-hidden="true"><i class="bi bi-tools"></i></div><h3>PCB Circuit Fix & Troubleshooting</h3><p>Fault finding and repair for circuit boards that fail or behave unpredictably. We check power, components, solder joints and signals to locate the problem, then repair it.</p></div>
+<div class="box-card service-card reveal reveal-delay-2"><div class="service-icon" aria-hidden="true"><i class="bi bi-motherboard"></i></div><h3>First Prototype Development</h3><p>We build the first working prototype of your product idea. Share your idea or circuit, and we help with parts, assembly and testing.</p></div>
+<div class="box-card service-card reveal reveal-delay-3"><div class="service-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></div><h3>Full Software Services</h3><p>Complete software development to go with your hardware or on its own. This includes digital circuit verification, along with planning, development, testing and ongoing support.</p></div>
+</div>
+</section>
+
+<section id="industries" aria-label="Industries we serve">
+<div class="section-header reveal"><span class="section-tag">Industries</span><h2 class="section-title">Industries We Serve</h2><p class="section-desc">Specialized engineering support across critical electronics sectors that demand precision, reliability, and compliance.</p></div>
+<div class="industries-grid" style="max-width:1000px;margin:0 auto;">
+<div class="box-card industry-card reveal reveal-delay-1">
+  <div class="industry-icon" aria-hidden="true"><i class="bi bi-airplane-engines"></i></div>
+  <h4>Aerospace & Aviation</h4>
+  <p>Circuit troubleshooting and prototypes for aviation electronics.</p>
+</div>
+<div class="box-card industry-card reveal reveal-delay-1">
+  <div class="industry-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
+  <h4>Research & Development</h4>
+  <p>First prototypes and software for experimental work.</p>
+</div>
+<div class="box-card industry-card reveal reveal-delay-2">
+  <div class="industry-icon" aria-hidden="true"><i class="bi bi-mortarboard"></i></div>
+  <h4>Educational Institutions</h4>
+  <p>Student project prototypes and lab board repair.</p>
+</div>
+</div>
+</section>
+
+<section id="quality" class="quality-section reveal" aria-label="Quality and standards">
+<div class="section-header"><span class="section-tag">Quality & Standards</span><h2 class="section-title">How We Work</h2><p class="section-desc">Every repair, prototype and software project follows three simple rules.</p></div>
+<div class="quality-grid" style="max-width:1000px;margin:0 auto;">
+<div class="quality-item reveal reveal-delay-1"><div class="quality-icon" aria-hidden="true"><i class="bi bi-search"></i></div><div><h4>Find the Root Cause</h4><p>We trace the fault before we fix it</p></div></div>
+<div class="quality-item reveal reveal-delay-2"><div class="quality-icon" aria-hidden="true"><i class="bi bi-check2-all"></i></div><div><h4>Tested Before Handover</h4><p>Repairs and prototypes are checked for correct working</p></div></div>
+<div class="quality-item reveal reveal-delay-3"><div class="quality-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></div><div><h4>Clear Documentation</h4><p>You get a record of what was done</p></div></div>
+</div>
+</section>
+
+<section id="why-us" aria-label="Why choose us">
+<div class="section-header reveal"><span class="section-tag">Why Choose Us</span><h2 class="section-title">The Core Labs Advantage</h2><p class="section-desc">We combine technical expertise with professional processes to deliver exceptional engineering support.</p></div>
+<div class="features-grid" style="grid-template-columns:repeat(3,1fr);max-width:1000px;margin:0 auto;">
+<div class="box-card feature-card reveal reveal-delay-1"><div class="feature-icon" aria-hidden="true"><i class="bi bi-mortarboard"></i></div><div class="feature-content"><h4>Engineering-Focused Approach</h4><p>Practical technical knowledge with structured processes.</p></div></div>
+<div class="box-card feature-card reveal reveal-delay-2"><div class="feature-icon" aria-hidden="true"><i class="bi bi-stars"></i></div><div class="feature-content"><h4>Quality-Oriented Work</h4><p>Attention to accuracy, consistency, and workmanship.</p></div></div>
+<div class="box-card feature-card reveal reveal-delay-3"><div class="feature-icon" aria-hidden="true"><i class="bi bi-laptop"></i></div><div class="feature-content"><h4>Digital Documentation</h4><p>Organized records for traceability and project management.</p></div></div>
+<div class="box-card feature-card reveal reveal-delay-1"><div class="feature-icon" aria-hidden="true"><i class="bi bi-clipboard-check"></i></div><div class="feature-content"><h4>Reliable Troubleshooting</h4><p>We trace the fault, fix it, and check the board works.</p></div></div>
+<div class="box-card feature-card reveal reveal-delay-2"><div class="feature-icon" aria-hidden="true"><i class="bi bi-hand-thumbs-up"></i></div><div class="feature-content"><h4>Professional & Transparent</h4><p>Clear communication and detailed reporting at every stage.</p></div></div>
+<div class="box-card feature-card reveal reveal-delay-3"><div class="feature-icon" aria-hidden="true"><i class="bi bi-rocket-takeoff"></i></div><div class="feature-content"><h4>Startup & Research Friendly</h4><p>Supporting startups and researchers in hardware development.</p></div></div>
+</div>
+</section>
+
+<section id="contact" class="contact-section reveal" aria-label="Contact us">
+<div class="section-header"><span class="section-tag">Contact Us</span><h2 class="section-title">Let's Build Together</h2><p class="section-desc">Ready to transform your electronic designs into reliable hardware? Get in touch with our engineering team.</p></div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1100px;width:100%;margin:0 auto;">
+<div class="contact-card reveal reveal-delay-1" style="background:var(--surface);border:1px solid var(--border);padding:2rem;text-align:center;transition:all 0.3s ease;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px);">
+  <div style="width:52px;height:52px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent-bright);transition:all 0.3s ease;"><i class="bi bi-envelope-fill" style="font-size:1.4rem;"></i></div>
+  <h4 style="font-size:1rem;margin-bottom:0.5rem;">Email Us</h4>
+  <a href="mailto:corelabstechnologies@gmail.com" style="color:var(--text-muted);font-size:0.8rem;text-decoration:none;display:block;width:calc(100% + 3rem);margin:0 -1.5rem;text-align:center;overflow-wrap:anywhere;">corelabstechnologies<wbr>@gmail.com</a>
+</div>
+<div class="contact-card reveal reveal-delay-2" style="background:var(--surface);border:1px solid var(--border);padding:2rem;text-align:center;transition:all 0.3s ease;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px);">
+  <div style="width:52px;height:52px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent-bright);transition:all 0.3s ease;"><i class="bi bi-telephone-fill" style="font-size:1.4rem;"></i></div>
+  <h4 style="font-size:1rem;margin-bottom:0.5rem;">Call Us</h4>
+  <a href="tel:+919482123056" style="color:var(--text-muted);font-size:0.85rem;text-decoration:none;display:block;">+91 94821 23056</a>
+</div>
+<div class="contact-card reveal reveal-delay-3" style="background:var(--surface);border:1px solid var(--border);padding:2rem;text-align:center;transition:all 0.3s ease;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px);">
+  <div style="width:52px;height:52px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent-bright);transition:all 0.3s ease;"><i class="bi bi-geo-alt-fill" style="font-size:1.4rem;"></i></div>
+  <h4 style="font-size:1rem;margin-bottom:0.5rem;">Location</h4>
+  <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">Bengaluru, Karnataka, India</p>
+</div>
+<div class="contact-card reveal reveal-delay-1" style="background:var(--surface);border:1px solid var(--border);padding:2rem;text-align:center;transition:all 0.3s ease;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px);">
+  <div style="width:52px;height:52px;background:#25d366;border:1px solid #25d366;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:#fff;transition:all 0.3s ease;"><i class="bi bi-whatsapp" style="font-size:1.4rem;"></i></div>
+  <h4 style="font-size:1rem;margin-bottom:0.5rem;">WhatsApp</h4>
+  <a href="https://wa.me/919482123056?text=Hi%20Core%20Labs%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener noreferrer" style="color:var(--text-muted);font-size:0.85rem;text-decoration:none;">Chat with us</a>
+</div>
+</div>
+</section>
+
+<footer role="contentinfo">
+<div class="footer-content">
+<a href="https://corelabstech.in" target="_blank" class="footer-logo" aria-label="Core Labs Technologies" style="cursor:crosshair;">
+  <div class="logo-icon" aria-hidden="true">
+    <svg style="width:100%;height:100%;display:block;"><use href="#logo-svg"/></svg>
+  </div>Core Labs Technologies
+</a>
+<p class="footer-tagline">Engineering Confidence Through Quality, Reliability, and Traceability.</p>
+<div class="footer-divider"></div>
+<div class="footer-bottom" style="justify-content:center;text-align:center;">
+  <span>2026 Core Labs Technologies. All rights reserved.</span>
+</div>
+</div>
+</footer>
+
+
+
+<script>
+// Navbar scroll effect
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50)});
+
+// Mobile menu toggle with accessibility
+function toggleMenu(){
+  const menu=document.getElementById('mobileMenu');
+  const btn=document.querySelector('.mobile-menu-btn');
+  const isOpen=menu.classList.toggle('active');
+  btn.setAttribute('aria-expanded',isOpen);
+}
+
+// Intersection Observer for scroll reveals
+const revealElements=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active')})
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+revealElements.forEach(el=>revealObserver.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+  })
+});
+
+// PCB background height sync
+function setPcbHeight(){
+  const pcbBg=document.querySelector('.pcb-bg');
+  if(pcbBg){pcbBg.style.height=document.documentElement.scrollHeight+'px'}
+}
+setPcbHeight();
+window.addEventListener('resize',setPcbHeight);
+
+// Active nav link highlighting
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(section=>{
+    const sectionTop=section.offsetTop-100;
+    if(window.scrollY>=sectionTop)current=section.getAttribute('id');
+  });
+  navLinks.forEach(link=>{
+    link.removeAttribute('aria-current');
+    if(link.getAttribute('href')==='#'+current)link.setAttribute('aria-current','page');
+  });
+});
+
+// Stat counter animation
+const statNumbers=document.querySelectorAll('.stat-number');
+const statObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;
+      const target=parseInt(el.dataset.target);
+      const suffix=el.dataset.suffix||'';
+      const text=el.dataset.text||'';
+      if(text){el.textContent=text+suffix;return;}
+      if(target===0){el.textContent=suffix;return;}
+      let current=0;
+      const duration=1500;
+      const increment=target/(duration/16);
+      const timer=setInterval(()=>{
+        current+=increment;
+        if(current>=target){current=target;clearInterval(timer);}
+        el.textContent=Math.floor(current)+suffix;
+      },16);
+      statObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+statNumbers.forEach(stat=>statObserver.observe(stat));
+
+
+</script>
+</body>
+</html>
